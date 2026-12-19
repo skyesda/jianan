@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f5e9;color:#173d34;font:25px "Microsoft YaHei",sans-serif}
+main{width:1280px;height:720px;overflow:hidden;position:relative}
+header{display:flex;align-items:center;height:82px;padding:0 50px;gap:20px;color:#fff7e3;background:#174b40;letter-spacing:1px}
+header b{font:28px STZhongsong,Georgia,serif}
+header span{color:#efd29d}
+header i{height:1px;flex:1;background:#f3e3bf78}
+header em{font:22px Georgia}
+article{height:350px;position:relative;background:#f1e6d0}
+figure{position:absolute;inset:0 0 0 auto;margin:0;width:701px;overflow:hidden}
+img{position:absolute;max-width:none}
+aside{position:absolute;left:54px;top:42px;width:478px}
+label{display:flex;align-items:center;gap:20px;color:#a44c31;letter-spacing:3px;font-size:23px}
+label:before{content:"";display:block;width:40px;height:2px;background:currentColor}
+h1{margin:22px 0 0;font:63px/1.22 STZhongsong,Georgia,serif}
+p{font-size:40px;line-height:1.5;margin:0 52px;position:absolute;top:448px;height:176px;display:flex;align-items:center}
+.en p{font:37px/1.34 Georgia,serif}
+.en h1{font-size:57px}
+section{position:absolute;left:56px;bottom:36px;display:flex;gap:10px}
+section i{width:77px;height:7px;background:#ccbfa7}
+section .done{background:#b15737}
+small{position:absolute;bottom:14px;right:19px;font-size:19px;padding:5px 12px;border-radius:7px;background:#183a31dd;color:#fff}
+footer{position:absolute;left:52px;right:52px;top:640px;height:68px;display:flex;gap:20px;align-items:center;border-top:1px solid #b6b6a6;color:#47695c;font-size:22px}
+strong{color:#a6492d}
+footer span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.flip figure{left:0;right:auto}
+.flip aside,.flip section{left:750px}
+.flip article{background:#dce6d8}
+</style>
+<main>
+<header><b id="brand"></b><span id="place"></span><i></i><em id="num"></em></header>
+<article>
+<figure><img id="art"><small id="label"></small></figure>
+<aside><label id="tag"></label><h1 id="heading"></h1></aside>
+<section id="bars"></section>
+</article>
+<p id="caption"></p>
+<footer><strong id="ref"></strong><span id="source"></span></footer>
+</main>
+<script>
+const show=async d=>{
+ const put=(id,txt)=>document.getElementById(id).textContent=txt
+ document.body.className=(d.en?'en ':'')+(d.j%2?'flip':'')
+ put('brand',d.en?'Jiang’an Walks':'江岸听记')
+ put('place',d.place)
+ put('num',String(d.id+1).padStart(2,'0')+'   /   10')
+ put('label',d.en?'AI illustration · AI voice':'AI 生成插画与配音')
+ put('tag',d.en?'CHAPTER 0'+(d.j+1):'老街档案   0'+(d.j+1))
+ put('heading',d.head)
+ put('caption',d.caption)
+ put('ref',(d.en?'Source ':'出处 ')+String(d.ref).padStart(2,'0'))
+ put('source',d.source)
+ document.getElementById('bars').innerHTML=Array.from({length:d.n},(_,i)=>'<i class="'+(i<=d.j?'done':'')+'"></i>').join('')
+ const img=document.getElementById('art')
+ img.src=d.id?'../src/atlas.png':'../src/bagong.png'
+ Object.assign(img.style,d.id?{width:'304%',height:'304%',left:(-((d.id-1)%3)*101.3-0.6)+'%',top:(-Math.floor((d.id-1)/3)*101.3-0.8)+'%'}:{width:'100%',height:'100%',top:0,left:0})
+ await img.decode()
+ await document.fonts.ready
+ for(const [id,h] of [['heading',164],['caption',180]]){
+  const e=document.getElementById(id)
+  e.style.fontSize=''
+  let size=parseFloat(getComputedStyle(e).fontSize)
+  while(e.scrollHeight>h&&size>26)e.style.fontSize=(--size)+'px'
+  if(e.scrollHeight>h)throw Error('Text overflow '+id)
+ }
+}
+</script>

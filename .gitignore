@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.dpapi
+*.log
+output/
+playwright-report/
+__pycache__/
+*.pyc
+*.zip
+web/
